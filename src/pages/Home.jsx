@@ -9,12 +9,15 @@ import Hero from "../componentsCarousell/Hero";
 import { N8nChat } from "../components/chat/N8nChat";
 import Brands from "../components/Brands";
 import { TikTolFeed } from "../components/TikTolFeed";
+import { BrandsLine } from "../components/home/BrandsLine";
 
 export const Home = () => {
   return (
     <>
       <Carrousel />
       {/* <ShoesPrincipal /> */}
+      <BrandsLine />
+
       <Brands />
       <Hero />
       {/* <PublicationsInstagram /> */}
