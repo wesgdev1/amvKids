@@ -34,7 +34,9 @@ const ImageSkeleton = styled.div`
 `;
 
 const CardImage = styled(Card.Img)`
-  transition: transform 0.4s ease, opacity 0.3s ease-in-out;
+  transition:
+    transform 0.4s ease,
+    opacity 0.3s ease-in-out;
   opacity: ${({ loaded }) => (loaded ? 1 : 0)};
   width: 100%;
   height: 100%;
@@ -220,11 +222,36 @@ export const ShoeCard = ({ model }) => {
     return price.toLocaleString("es-CO") + " COP";
   };
 
+  const formatAlliancePriceCode = (price) => {
+    if (typeof price !== "number" || isNaN(price))
+      return "Código no disponible";
+
+    const priceCodes = {
+      10000: "H",
+      20000: "E",
+      30000: "R",
+      40000: "M",
+      50000: "A",
+      60000: "N",
+      70000: "I",
+      80000: "T",
+      90000: "O",
+    };
+
+    const code = priceCodes[price];
+
+    if (!code) return "Código no disponible";
+
+    return `Código Precio: ${code}`;
+  };
+
   const getDisplayPriceString = () => {
+    if (isInPromotion && user?.tipoUsuario === "Tienda Aliada")
+      return formatAlliancePriceCode(model.pricePromoted);
     if (isInPromotion) return formatPrice(model.pricePromoted);
     if (user?.tipoUsuario === "Reventa") return formatPrice(model.price);
     if (user?.tipoUsuario === "Tienda Aliada")
-      return formatPrice(model.alliancePrice);
+      return formatAlliancePriceCode(model.alliancePrice);
     return formatPrice(model.normalPrice);
   };
 

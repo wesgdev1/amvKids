@@ -96,6 +96,27 @@ export const ControlProduct = ({ data }) => {
     reset();
   };
 
+  const formatAlliancePriceCode = (price) => {
+    if (typeof price !== "number" || isNaN(price))
+      return "Código no disponible";
+
+    const priceCodes = {
+      10000: "H",
+      20000: "E",
+      30000: "R",
+      40000: "M",
+      50000: "A",
+      60000: "N",
+      70000: "I",
+      80000: "T",
+      90000: "O",
+    };
+
+    return priceCodes[price]
+      ? `Código Precio: ${priceCodes[price]}`
+      : "Código no disponible";
+  };
+
   return (
     <CardStoreStyle className="d-flex mb-3 px-5  ">
       <Card.Body className="d-flex justify-content-between flex-wrap flex-col ">
@@ -110,13 +131,28 @@ export const ControlProduct = ({ data }) => {
               <div>
                 <div>Precio</div>
                 <div className="fs-4">
-                  {data.isPromoted && data.pricePromoted > 0 ? (
+                  {user?.tipoUsuario === "Tienda Aliada" ? (
+                    <>
+                      {formatAlliancePriceCode(
+                        data.isPromoted && data.pricePromoted > 0
+                          ? data.pricePromoted
+                          : data.price
+                      )}
+                    </>
+                  ) : data.isPromoted && data.pricePromoted > 0 ? (
                     <>${data.pricePromoted.toLocaleString("es-CO")}</>
                   ) : isNoAuthRoute ? (
                     <>${data.normalPrice.toLocaleString("es-CO")}</>
                   ) : (
                     <>${data.price.toLocaleString("es-CO")}</>
                   )}
+                  {/* {data.isPromoted && data.pricePromoted > 0 ? (
+                    <>${data.pricePromoted.toLocaleString("es-CO")}</>
+                  ) : isNoAuthRoute ? (
+                    <>${data.normalPrice.toLocaleString("es-CO")}</>
+                  ) : (
+                    <>${data.price.toLocaleString("es-CO")}</>
+                  )} */}
                 </div>
               </div>
               <Form.Select
