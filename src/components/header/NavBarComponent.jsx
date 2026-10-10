@@ -173,6 +173,11 @@ export const NavBarComponent = () => {
         label: "Usuarios",
       },
       {
+        path: "/profile/prestamos",
+        icon: "bi bi-cash-stack",
+        label: "Prestamos",
+      },
+      {
         path: "/profile/creators",
         icon: "bi bi-people-fill",
         label: "Creadores UGC",

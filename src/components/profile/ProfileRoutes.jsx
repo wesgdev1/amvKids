@@ -24,6 +24,7 @@ import { InfluencerDetail } from "../ugcCreators/InfluencerDetail";
 import { Coupons } from "../coupons/Coupons";
 import { CouponDetail } from "../coupons/CouponDetail";
 import { ModelListArchived } from "../model/ModelListArchived";
+import { PrestamosTienda } from "../prestamos/PrestamosTienda";
 
 export const ProfileRoutes = () => {
   return (
@@ -75,6 +76,15 @@ export const ProfileRoutes = () => {
           element={
             <AdminRoute>
               <UgcCreators />
+            </AdminRoute>
+          }
+        />
+
+        <Route
+          path="/prestamos"
+          element={
+            <AdminRoute>
+              <PrestamosTienda />
             </AdminRoute>
           }
         />

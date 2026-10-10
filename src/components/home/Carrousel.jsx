@@ -15,7 +15,8 @@ export const Carrousel = () => {
       <Carousel.Item>
         <img
           className="d-block w-100 "
-          src="https://res.cloudinary.com/dppqkypts/image/upload/v1777121462/Copia_de_Dise%C3%B1o_sin_t%C3%ADtulo_2_bz8jjy.png"
+          src="https://res.cloudinary.com/dppqkypts/image/upload/v1791380994/Halloween_urbano_con_estilo_AMV_Kids_sri3kj.png"
+          // src="https://res.cloudinary.com/dppqkypts/image/upload/v1777121462/Copia_de_Dise%C3%B1o_sin_t%C3%ADtulo_2_bz8jjy.png"
           alt="First slide"
         />
         {/* Boton de ver productos */}
