@@ -25,6 +25,7 @@ import { Coupons } from "../coupons/Coupons";
 import { CouponDetail } from "../coupons/CouponDetail";
 import { ModelListArchived } from "../model/ModelListArchived";
 import { PrestamosTienda } from "../prestamos/PrestamosTienda";
+import { PrestamoDetail } from "../prestamos/PrestamoDetail";
 
 export const ProfileRoutes = () => {
   return (
@@ -85,6 +86,14 @@ export const ProfileRoutes = () => {
           element={
             <AdminRoute>
               <PrestamosTienda />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path="/prestamos/:id"
+          element={
+            <AdminRoute>
+              <PrestamoDetail />
             </AdminRoute>
           }
         />

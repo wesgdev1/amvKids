@@ -33,8 +33,8 @@ export const SideBar = () => {
             </NavLinkStyled>
           </li>
           <li>
-            <NavLinkStyled to={"/profile/users"}>
-              <i className="bi bi-person-circle"></i>
+            <NavLinkStyled to={"/profile/prestamos"}>
+              <i className="bi bi-box-arrow-up-right"></i>
               <span> Prestamos</span>
             </NavLinkStyled>
           </li>
