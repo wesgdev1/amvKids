@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Alert, Form, Spinner } from "react-bootstrap";
 import Swal from "sweetalert2";
 import {
@@ -7,6 +7,9 @@ import {
 } from "../../domain/prestamos/usePrestamos";
 import { PrestamoForm } from "./PrestamoForm";
 import { PrestamosTable } from "./PrestamosTable";
+import { TiendaSelect } from "./TiendaSelect";
+import { ModeloPrestadoSelect } from "./ModeloPrestadoSelect";
+import { ModeloRastreo } from "./ModeloRastreo";
 import {
   CardStyled,
   CreateBtn,
@@ -20,15 +23,38 @@ import {
 } from "./StyledComponents";
 
 export const PrestamosTienda = () => {
-  const [stateFilter, setStateFilter] = useState("");
+  // Por defecto solo se muestran los préstamos activos
+  const [stateFilter, setStateFilter] = useState("Activo");
   const [tiendaFilter, setTiendaFilter] = useState("");
+  const [modelFilter, setModelFilter] = useState("");
   const [showForm, setShowForm] = useState(false);
 
+  // Se traen todos los estados para que las estadísticas y el rastreo de
+  // modelos incluyan también los cerrados; el estado se filtra aquí
   const { prestamos, loading, error, addPrestamo } = usePrestamos({
-    state: stateFilter,
     userId: tiendaFilter,
   });
-  const { tiendas } = useTiendasAliadas();
+  const { tiendas, loading: loadingTiendas } = useTiendasAliadas();
+
+  // Si al cambiar de tienda el modelo elegido ya no aparece, se limpia el filtro
+  useEffect(() => {
+    if (loading || !modelFilter) return;
+    const existe = prestamos.some((p) =>
+      (p.items || []).some((item) => item.modelId === modelFilter)
+    );
+    if (!existe) setModelFilter("");
+  }, [prestamos, loading, modelFilter]);
+
+  const prestamosFiltrados = useMemo(
+    () =>
+      prestamos.filter(
+        (p) =>
+          (!stateFilter || p.state === stateFilter) &&
+          (!modelFilter ||
+            (p.items || []).some((item) => item.modelId === modelFilter))
+      ),
+    [prestamos, stateFilter, modelFilter]
+  );
 
   const activos = prestamos.filter((p) => p.state !== "Cerrado").length;
   const cerrados = prestamos.filter((p) => p.state === "Cerrado").length;
@@ -86,9 +112,10 @@ export const PrestamosTienda = () => {
             <i className="bi bi-journal-text" />
             Historial de préstamos
           </h4>
-          {prestamos.length > 0 && (
+          {prestamosFiltrados.length > 0 && (
             <span className="count-badge">
-              {prestamos.length} préstamo{prestamos.length !== 1 ? "s" : ""}
+              {prestamosFiltrados.length} préstamo
+              {prestamosFiltrados.length !== 1 ? "s" : ""}
             </span>
           )}
         </SectionHeader>
@@ -98,22 +125,35 @@ export const PrestamosTienda = () => {
             value={stateFilter}
             onChange={(e) => setStateFilter(e.target.value)}
           >
-            <option value="">Todos los estados</option>
             <option value="Activo">Activos</option>
             <option value="Cerrado">Cerrados</option>
+            <option value="">Todos los estados</option>
           </Form.Select>
-          <Form.Select
-            value={tiendaFilter}
-            onChange={(e) => setTiendaFilter(e.target.value)}
-          >
-            <option value="">Todas las tiendas</option>
-            {tiendas.map((tienda) => (
-              <option key={tienda.id} value={tienda.id}>
-                {tienda.name}
-              </option>
-            ))}
-          </Form.Select>
+          <div style={{ width: "100%", maxWidth: "320px" }}>
+            <TiendaSelect
+              id="filtro-tienda-typeahead"
+              tiendas={tiendas}
+              value={tiendaFilter}
+              onChange={setTiendaFilter}
+              loading={loadingTiendas}
+              placeholder="Todas las tiendas (escribe para buscar)"
+            />
+          </div>
+          <div style={{ width: "100%", maxWidth: "360px" }}>
+            <ModeloPrestadoSelect
+              id="filtro-modelo-typeahead"
+              prestamos={prestamos}
+              value={modelFilter}
+              onChange={setModelFilter}
+              loading={loading}
+            />
+          </div>
         </FilterRow>
+
+        {/* Quién tiene / quién tuvo el modelo, sin importar el filtro de estado */}
+        {!loading && modelFilter && (
+          <ModeloRastreo prestamos={prestamos} modelId={modelFilter} />
+        )}
 
         {loading && (
           <div style={{ textAlign: "center", padding: "3rem" }}>
@@ -123,15 +163,19 @@ export const PrestamosTienda = () => {
 
         {error && !loading && <Alert variant="danger">{error}</Alert>}
 
-        {!loading && !error && prestamos.length === 0 && (
+        {!loading && !error && prestamosFiltrados.length === 0 && (
           <EmptyState>
             <div className="empty-icon">📦</div>
-            <p>No hay préstamos registrados.</p>
+            <p>
+              {stateFilter === "Activo"
+                ? "No hay préstamos activos con estos filtros."
+                : "No hay préstamos con estos filtros."}
+            </p>
           </EmptyState>
         )}
 
-        {!loading && prestamos.length > 0 && (
-          <PrestamosTable prestamos={prestamos} />
+        {!loading && prestamosFiltrados.length > 0 && (
+          <PrestamosTable prestamos={prestamosFiltrados} />
         )}
       </CardStyled>
 

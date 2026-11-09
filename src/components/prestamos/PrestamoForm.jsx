@@ -3,6 +3,7 @@ import PropTypes from "prop-types";
 import { Alert, Button, Form, Modal, Spinner } from "react-bootstrap";
 import { useTiendasAliadas } from "../../domain/prestamos/usePrestamos";
 import { PrestamoItemsForm } from "./PrestamoItemsForm";
+import { TiendaSelect } from "./TiendaSelect";
 import { CardStyled, CreateBtn, LabelStyled } from "./StyledComponents";
 import { getErrorMessage, toDateTimeLocal, toItemsPayload } from "./utils";
 
@@ -90,22 +91,14 @@ export const PrestamoForm = ({ show, onHide, onSubmit }) => {
             >
               <Form.Group>
                 <LabelStyled>Tienda aliada *</LabelStyled>
-                <Form.Select
+                <TiendaSelect
+                  id="prestamo-tienda-typeahead"
+                  tiendas={tiendas}
                   value={userId}
-                  onChange={(e) => setUserId(e.target.value)}
-                  disabled={loadingTiendas}
-                  required
-                >
-                  <option value="">
-                    {loadingTiendas ? "Cargando..." : "Selecciona una tienda"}
-                  </option>
-                  {tiendas.map((tienda) => (
-                    <option key={tienda.id} value={tienda.id}>
-                      {tienda.name}
-                      {tienda.codigo ? ` (#${tienda.codigo})` : ""}
-                    </option>
-                  ))}
-                </Form.Select>
+                  onChange={setUserId}
+                  loading={loadingTiendas}
+                  placeholder="Escribe el nombre de la tienda..."
+                />
                 {!loadingTiendas && tiendas.length === 0 && (
                   <Form.Text muted>No hay tiendas aliadas activas.</Form.Text>
                 )}
