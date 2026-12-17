@@ -117,11 +117,13 @@ export const Products = () => {
                   className="badge bg-danger me-2 hover:cursor-pointer "
                   onClick={() => {
                     clean();
-                    //recargar la pagina
+
                     window.location.reload(); // mientras mientras
+                    //recargar la pagina a /productos
+                    window.location.href = "/productos";
                   }}
                 >
-                  Eliminar filtros
+                  Eliminar filtros2
                 </span>
               </div>
             </div>

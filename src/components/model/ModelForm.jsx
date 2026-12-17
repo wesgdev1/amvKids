@@ -67,6 +67,7 @@ const modelSchema = z
     description: descriptionRqd,
     color: colorRqd,
     isPromoted: z.boolean().optional().default(false),
+    isHidden: z.boolean().optional().default(false),
     pricePromoted: z
       .number({
         invalid_type_error: "El precio de promoción debe ser un número",
@@ -109,6 +110,7 @@ export const ModelForm = () => {
     description: actionEdit?.description || "",
     color: actionEdit?.color || "",
     isPromoted: actionEdit?.isPromoted || false,
+    isHidden: actionEdit?.isHidden || false,
     pricePromoted: actionEdit?.pricePromoted || "",
     basePrice: actionEdit?.basePrice || "",
   };
@@ -187,6 +189,7 @@ export const ModelForm = () => {
       formData.append("description", values.description);
       formData.append("color", values.color);
       formData.append("basePrice", values.basePrice);
+      formData.append("isHidden", String(values.isHidden)); // Enviar como string "true" o "false"
 
       // Manejo de isPromoted y pricePromoted
       formData.append("isPromoted", String(values.isPromoted)); // Enviar como string "true" o "false"
@@ -425,6 +428,31 @@ export const ModelForm = () => {
 
                 {actionEdit && (
                   <>
+                    <hr className="my-4 w-100" />
+                    <SectionTitle>
+                      Configuracion para ocultar el Modelo
+                    </SectionTitle>
+                    <FormGroup controlId="formIsHidden" className="mb-3">
+                      <Form.Check
+                        type="switch"
+                        id="isHidden-switch"
+                        label="¿Modelo oculto?"
+                        name="isHidden"
+                        checked={values.isHidden}
+                        onChange={handleChange}
+                        onBlur={handleBlur}
+                        className={
+                          touched.isHidden && errors.isHidden
+                            ? "is-invalid"
+                            : ""
+                        }
+                      />
+                      <ErrorMessage
+                        name="isHidden"
+                        component="div"
+                        className="invalid-feedback"
+                      />
+                    </FormGroup>
                     <hr className="my-4 w-100" />
                     <SectionTitle>Configuración de Promoción</SectionTitle>
                     <FormGroup controlId="formIsPromoted" className="mb-3">
